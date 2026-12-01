@@ -17,6 +17,6 @@ My solutions to Advent of Code 2026 — mostly C++, some Kotlin for the JetBrain
 
 | Day | Problem | Stars | Part 1 | Part 2 | Notes |
 | :-: | ------- | :---: | :----: | :----: | :---: |
-| 01 | [Dusty Shed](https://adventofcode.com/2026/day/1) | ⭐⭐ | [cpp](day01/part1.cpp) | [cpp](day01/part2.cpp) | - |
+| 01 | [Dusty Shed](https://adventofcode.com/2026/day/1) | ⭐⭐ | [cpp](day01/part1.cpp) | [cpp](day01/part2.cpp) | [📝](writeups/day01.md) |
 
 <!-- TABLE-END -->
