@@ -35,6 +35,10 @@ def scan():
                 if pm:
                     rel = os.path.relpath(os.path.join(d, f), REPO).replace(os.sep, "/")
                     entry["part" + pm.group(1)] = rel
+            for cand in (os.path.join(REPO, "writeups", name + ".md"), os.path.join(d, "writeup.md")):
+                if os.path.exists(cand):
+                    entry["writeup"] = os.path.relpath(cand, REPO).replace(os.sep, "/")
+                    break
             if entry:
                 out.setdefault(year, {})[day] = entry
     found_year_folder = False
@@ -53,8 +57,8 @@ def table(year, days):
     lines = [
         f"## [{year}](https://adventofcode.com/{year}) — {total}⭐",
         "",
-        "| Day | Problem | Stars | Part 1 | Part 2 |",
-        "| :-: | ------- | :---: | :----: | :----: |",
+        "| Day | Problem | Stars | Part 1 | Part 2 | Notes |",
+        "| :-: | ------- | :---: | :----: | :----: | :---: |",
     ]
     for day in sorted(days):
         e = days[day]
@@ -66,7 +70,8 @@ def table(year, days):
                 return "-"
             ext = e[part].rsplit(".", 1)[-1]
             return f"[{ext}]({e[part]})"
-        lines.append(f"| {day:02d} | [{title}]({link}) | {stars} | {cell('part1')} | {cell('part2')} |")
+        notes = f"[📝]({e['writeup']})" if "writeup" in e else "-"
+        lines.append(f"| {day:02d} | [{title}]({link}) | {stars} | {cell('part1')} | {cell('part2')} | {notes} |")
     lines.append("")
     return "\n".join(lines)
 
