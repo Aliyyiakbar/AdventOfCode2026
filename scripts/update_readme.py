@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """regenerates the README day table by scanning day folders."""
-import os, re, json, urllib.request
+import os, re, urllib.request
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = {"User-Agent": "aoc-readme-bot"}
@@ -15,7 +15,6 @@ def day_title(year, day):
         return None
 
 def scan():
-    # returns {year: {day: {"part1": relpath, "part2": relpath}}}
     out = {}
     year_re = re.compile(r"^(20\d\d)$")
     day_re = re.compile(r"^day(\d+)$")
@@ -50,22 +49,24 @@ def scan():
     return out
 
 def table(year, days):
+    total = sum(("part1" in e) + ("part2" in e) for e in days.values())
     lines = [
-        f"## [{year}](https://adventofcode.com/{year})",
+        f"## [{year}](https://adventofcode.com/{year}) — {total}⭐",
         "",
-        "| Day | Problem | Part 1 | Part 2 |",
-        "| :-: | ------- | :----: | :----: |",
+        "| Day | Problem | Stars | Part 1 | Part 2 |",
+        "| :-: | ------- | :---: | :----: | :----: |",
     ]
     for day in sorted(days):
         e = days[day]
         title = day_title(year, day) or "?"
         link = f"https://adventofcode.com/{year}/day/{day}"
+        stars = "⭐" * (("part1" in e) + ("part2" in e))
         def cell(part):
             if part not in e:
                 return "-"
             ext = e[part].rsplit(".", 1)[-1]
             return f"[{ext}]({e[part]})"
-        lines.append(f"| {day:02d} | [{title}]({link}) | {cell('part1')} | {cell('part2')} |")
+        lines.append(f"| {day:02d} | [{title}]({link}) | {stars} | {cell('part1')} | {cell('part2')} |")
     lines.append("")
     return "\n".join(lines)
 
